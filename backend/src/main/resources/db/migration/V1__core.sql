@@ -1,0 +1,7 @@
+CREATE TABLE conversations (id uuid PRIMARY KEY, title varchar(120) NOT NULL, created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE messages (id uuid PRIMARY KEY, conversation_id uuid NOT NULL REFERENCES conversations(id) ON DELETE CASCADE, role varchar(16) NOT NULL CHECK(role IN ('user','assistant')), content text NOT NULL, metadata jsonb NOT NULL DEFAULT '{}', created_at timestamptz NOT NULL DEFAULT now(), ordinal bigint GENERATED ALWAYS AS IDENTITY);
+CREATE INDEX messages_conversation_order ON messages(conversation_id, ordinal);
+CREATE TABLE model_versions (id text PRIMARY KEY, settings jsonb NOT NULL, created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE prompt_versions (id text PRIMARY KEY, content text NOT NULL, created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE response_cache (cache_key char(64) PRIMARY KEY, output jsonb NOT NULL, output_format varchar(8) NOT NULL, created_at timestamptz NOT NULL DEFAULT now(), expires_at timestamptz NOT NULL DEFAULT now()+interval '24 hours');
+CREATE TABLE inference_runs (id uuid PRIMARY KEY, conversation_id uuid REFERENCES conversations(id) ON DELETE CASCADE, model_version text REFERENCES model_versions(id), prompt_version text REFERENCES prompt_versions(id), cache_hit boolean NOT NULL, internet_used boolean NOT NULL, duration_ms bigint NOT NULL, metadata jsonb NOT NULL DEFAULT '{}', created_at timestamptz NOT NULL DEFAULT now());

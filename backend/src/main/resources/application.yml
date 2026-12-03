@@ -1,0 +1,61 @@
+server:
+  address: 127.0.0.1
+  port: ${PORT:8080}
+  shutdown: graceful
+  servlet:
+    session:
+      timeout: 8h
+      cookie:
+        http-only: true
+        same-site: strict
+spring:
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+  application:
+    name: hmjai
+  datasource:
+    url: ${HMJAI_DB_URL:jdbc:postgresql://127.0.0.1:5432/hmjai}
+    username: ${HMJAI_DB_USER:hmjai}
+    password: ${HMJAI_DB_PASSWORD:hmjai-local}
+    hikari:
+      maximum-pool-size: 8
+      connection-timeout: 5000
+  flyway:
+    enabled: true
+    validate-on-migrate: true
+    clean-disabled: true
+  threads:
+    virtual:
+      enabled: true
+  mvc:
+    async:
+      request-timeout: 122000
+hmjai:
+  runtime-mode: ${HMJAI_RUNTIME_MODE:SERVER}
+  native-library-directory: ${HMJAI_NATIVE_LIBRARY_DIRECTORY:}
+  llama-url: ${HMJAI_LLM_URL:http://127.0.0.1:8081}
+  model-version: ${HMJAI_MODEL_VERSION:Qwen3-4B-Q4_K_M}
+  model-fingerprint: ${HMJAI_MODEL_FINGERPRINT:unconfigured}
+  prompt-version: unified-v1
+  context-size: 4096
+  max-tokens: 512
+  timeout-seconds: 120
+  responses-timeout-seconds: ${HMJAI_RESPONSES_TIMEOUT_SECONDS:55}
+  responses-api-key: ${HMJAI_RESPONSES_API_KEY:}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,loggers,threaddump,mappings,scheduledtasks,caches,conditions,configprops,env,beans,flyway,httpexchanges
+  endpoint:
+    health:
+      show-details: when_authorized
+      roles: ADMIN
+    env:
+      show-values: never
+    configprops:
+      show-values: never
+    heapdump:
+      enabled: false
+    shutdown:
+      enabled: false
