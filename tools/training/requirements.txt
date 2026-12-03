@@ -1,0 +1,9 @@
+# Optional isolated Python 3.12 environment; never installed by the ordinary application.
+# CUDA/CPU platform wheels must be selected by the operator for their own hardware.
+torch==2.6.0
+transformers==4.51.3
+peft==0.15.2
+datasets==3.5.0
+accelerate==1.6.0
+safetensors==0.5.3
+sentencepiece==0.2.0

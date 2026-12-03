@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "environment_lock": "/absolute/path/to/reviewed-environment.lock.json",
+  "base_model": "/absolute/path/to/local/HuggingFace-instruct-model",
+  "base_gguf": "/absolute/path/to/original-baseline.gguf",
+  "llama_cpp": "/absolute/path/to/trusted/llama.cpp-checkout",
+  "quantize": "/absolute/path/to/llama-quantize",
+  "llama_server": "/absolute/path/to/llama-server",
+  "epochs": 1,
+  "learning_rate": 0.0002,
+  "max_seq_length": 2048,
+  "lora_rank": 8,
+  "minimum_test_cases": 20,
+  "minimum_accuracy": 0.8,
+  "maximum_regression": 0.0,
+  "evaluation_timeout_seconds": 900,
+  "server_threads": 4,
+  "max_new_tokens": 512
+}

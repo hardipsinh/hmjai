@@ -1,0 +1,43 @@
+diff --git a/functional/support/llm_client.py b/functional/support/llm_client.py
+index 334789b..369e474 100644
+--- a/functional/support/llm_client.py
++++ b/functional/support/llm_client.py
+@@ -95,6 +95,8 @@ class _LocalLLMResponsesAPI:
+             payload["instructions"] = instructions
+         if temperature is not None:
+             payload["temperature"] = temperature
++        if kwargs.get("max_output_tokens") is not None:
++            payload["max_output_tokens"] = kwargs["max_output_tokens"]
+ 
+         url = f"{self._base_url}/responses"
+         headers = {
+
+diff --git a/tests/test_local_llm_request_options.py b/tests/test_local_llm_request_options.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_local_llm_request_options.py
+@@ -0,0 +1,24 @@
++from functional.support.llm_client import _LocalLLMResponsesAPI
++
++
++def test_local_response_forwards_per_request_output_budget(monkeypatch):
++    import requests
++
++    payloads = []
++
++    class Response:
++        status_code = 200
++
++        def json(self):
++            return {'output_text': '{"accepted":false}'}
++
++    def post(url, **kwargs):
++        payloads.append(kwargs['json'])
++        return Response()
++
++    monkeypatch.setattr(requests, 'post', post)
++    api = _LocalLLMResponsesAPI('http://127.0.0.1:8080/v1', 'synthetic-key', 0)
++    api.create(model='hmjai-local', input='Return accepted false.', max_output_tokens=64)
++    assert payloads[-1]['max_output_tokens'] == 64
++    api.create(model='hmjai-local', input='Use the configured default.')
++    assert 'max_output_tokens' not in payloads[-1]
