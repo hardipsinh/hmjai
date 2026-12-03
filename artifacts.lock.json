@@ -1,0 +1,52 @@
+{
+  "java": {
+    "version": "25.0.5+8",
+    "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5%2B8/OpenJDK25U-jdk_x64_windows_hotspot_25.0.5_8.zip",
+    "sha256": "636bdc13dc649ddc7d5921c5c7d23cca6e44fd19d662b45cc9c02135a6c96c42"
+  },
+  "node": {
+    "version": "24.22.2",
+    "url": "https://nodejs.org/dist/v24.22.2/node-v24.22.2-win-x64.zip",
+    "sha256": "ca1bff5d8ead13c9f2ea404a176db46bd430704d5b5113734049fa365e7799e2"
+  },
+  "llama": {
+    "version": "b11960",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b11960/llama-b11960-bin-win-cpu-x64.zip",
+    "sha256": "73f962f82850d244db47eaacb9d913637027b82399124324298576d58c5f4287"
+  },
+  "llamaVulkan": {
+    "version": "b11960",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b11960/llama-b11960-bin-win-vulkan-x64.zip",
+    "sha256": "bac6914b5e83523eb008c6789eaa12669f93fbc196c3b9e8237b6672323b33e9"
+  },
+  "chatModel": {
+    "repository": "unsloth/Qwen3-4B-Instruct-2507-GGUF",
+    "file": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+    "identity": "Qwen3-4B-Instruct-2507-Q4_K_M",
+    "distributionUrl": "https://registry.ollama.ai/v2/library/qwen3/blobs/sha256:85e4a5b7b8ef0e48af0e8658f5aaab9c2324c76c1641493f4d1e25fce54b18b9",
+    "distributionManifest": "https://registry.ollama.ai/v2/library/qwen3/manifests/4b-instruct-2507-q4_K_M",
+    "sha256": "85e4a5b7b8ef0e48af0e8658f5aaab9c2324c76c1641493f4d1e25fce54b18b9",
+    "licenseReview": "Check upstream model card and redistribution terms before redistribution."
+  },
+  "optionalChatModels": [
+    {
+      "identity": "Qwen3-1.7B-Q4_K_M",
+      "file": "Qwen3-1.7B-Q4_K_M.gguf",
+      "distributionUrl": "https://registry.ollama.ai/v2/library/qwen3/blobs/sha256:3d0b790534fe4b79525fc3692950408dca41171676ed7e21db57af5c65ef6ab6",
+      "distributionManifest": "https://registry.ollama.ai/v2/library/qwen3/manifests/1.7b",
+      "sha256": "3d0b790534fe4b79525fc3692950408dca41171676ed7e21db57af5c65ef6ab6",
+      "sizeBytes": 1359279776,
+      "license": "Apache-2.0",
+      "purpose": "Optional smaller-model speed and accuracy evaluation; not the default model."
+    }
+  ],
+  "embeddingModel": {
+    "repository": "CompendiumLabs/bge-small-en-v1.5-gguf",
+    "file": "bge-small-en-v1.5-Q8_0.gguf",
+    "identity": "bge-small-en-v1.5",
+    "distributionUrl": "https://registry.ollama.ai/v2/qllama/bge-small-en-v1.5/blobs/sha256:9f4a71e833a2181c810ad36dcd94bee035715643c75a6eb5cbe7620e958a5a21",
+    "distributionManifest": "https://registry.ollama.ai/v2/qllama/bge-small-en-v1.5/manifests/latest",
+    "sha256": "9f4a71e833a2181c810ad36dcd94bee035715643c75a6eb5cbe7620e958a5a21",
+    "dimensions": 384
+  }
+}

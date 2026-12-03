@@ -1,0 +1,11 @@
+.local/
+**/target/
+**/node_modules/
+frontend/dist/
+.env
+*.log
+*.gguf
+*.zip
+playwright-report/
+.playwright-cli/
+test-results/

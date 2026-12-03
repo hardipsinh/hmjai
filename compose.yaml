@@ -1,0 +1,20 @@
+name: hmjai
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: hmjai
+      POSTGRES_USER: hmjai
+      POSTGRES_PASSWORD: ${HMJAI_DB_PASSWORD:-hmjai-local}
+    ports:
+      - "127.0.0.1:15432:5432"
+    volumes:
+      - hmjai-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hmjai -d hmjai"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+volumes:
+  hmjai-postgres:
